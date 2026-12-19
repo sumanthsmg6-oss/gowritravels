@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Gowri Travels | Shivamogga Car Rentals &amp; Outstation Trips</title>
+  <meta name="description" content="Reliable car rentals, outstation trips, airport transfers, and group travel from Shivamogga. Book Etios, Innova Crysta, and Tempo Traveller on WhatsApp." />
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: '#07563f',
+              dark: '#073c2e',
+              gold: '#f3bd43',
+              goldHover: '#e5ac2e',
+              ink: '#1c2a24',
+              muted: '#66756d',
+              cream: '#fafbf8',
+              soft: '#eff3ee',
+              border: '#dfe6e0',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 8px 30px rgba(7, 60, 46, 0.06)',
+            cardHover: '0 14px 36px rgba(7, 60, 46, 0.12)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    body {
+      background-color: #fafbf8;
+      color: #1c2a24;
+    }
+    .hero-bg {
+      background:
+        linear-gradient(125deg, rgba(7, 60, 46, 0.94) 0%, rgba(7, 86, 63, 0.86) 55%, rgba(7, 60, 46, 0.92) 100%),
+        radial-gradient(circle at 85% 20%, rgba(243, 189, 67, 0.18), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(243, 189, 67, 0.12), transparent 40%);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f3bd43 0%, #eab02f 100%);
+    }
+    .nav-blur {
+      background: rgba(250, 251, 248, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-gold selection:text-brand-dark">
+
+  <!-- 1. STICKY NAVIGATION HEADER -->
+  <header class="sticky top-0 z-50 nav-blur border-b border-brand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center font-display font-extrabold text-lg tracking-tight shadow-sm group-hover:bg-brand-dark transition-colors">
+            SG
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display font-extrabold text-lg sm:text-xl text-brand-dark tracking-tight">
+              Sri Gowri Travels
+            </span>
+            <span class="block text-[11px] font-bold tracking-[0.22em] text-brand-muted uppercase">
+              SHIVAMOGGA
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-brand-ink">
+          <a href="#fleet" class="hover:text-brand-green transition-colors">Fleet</a>
+          <a href="#services" class="hover:text-brand-green transition-colors">Services</a>
+          <a href="#routes" class="hover:text-brand-green transition-colors">Routes</a>
+          <a href="#contact" class="hover:text-brand-green transition-colors">Contact</a>
+        </nav>
+
+        <!-- Header CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <a
+            href="https://wa.me/919902206569?text=Hello%20Sri%20Gowri%20Travels%2C%20I%20would%20like%20to%20book%20a%20ride%20from%20Shivamogga."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-green hover:bg-brand-dark text-white text-sm font-semibold transition-all shadow-sm hover:shadow-md"
+          >
+            <i class="fa-brands fa-whatsapp text-brand-gold text-base"></i>
+            <span>Book on WhatsApp</span>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            class="md:hidden p-2.5 rounded-xl border border-brand-border text-brand-dark hover:bg-brand-soft transition-colors"
+          >
+            <i class="fa-solid fa-bars text-lg" id="menuIcon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-brand-border bg-brand-cream px-4 py-4 space-y-2 shadow-lg">
+      <a href="#fleet" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-brand-ink hover:bg-brand-soft hover:text-brand-green">Fleet</a>
+      <a href="#services" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-brand-ink hover:bg-brand-soft hover:text-brand-green">Services</a>
+      <a href="#routes" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-brand-ink hover:bg-brand-soft hover:text-brand-green">Routes</a>
+      <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-brand-ink hover:bg-brand-soft hover:text-brand-green">Contact</a>
+      <div class="pt-2">
+        <a
+          href="https://wa.me/919902206569?text=Hello%20Sri%20Gowri%20Travels%2C%20I%20would%20like%20to%20book%20a%20ride%20from%20Shivamogga."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-brand-green text-white font-semibold"
+        >
+          <i class="fa-brands fa-whatsapp text-brand-gold text-lg"></i>
+          <span>Book on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. HERO SECTION -->
+    <section class="hero-bg relative overflow-hidden text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <!-- Hero Left Content -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-brand-gold text-xs sm:text-sm font-semibold tracking-wide">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Trusted Travel Partner in Shivamogga, Karnataka</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] tracking-tight">
+              Etios, Innova Crysta, Tempo Traveller, Outstation Trips &amp; Group Travel from
+              <span class="text-brand-gold">Shivamogga</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-white/85 max-w-2xl leading-relaxed">
+              Travel comfortably across Malnad, coastal Karnataka, and major cities with well-maintained AC vehicles, experienced local drivers, transparent pricing, and 24/7 support.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 pt-2">
+              <a
+                href="https://wa.me/919902206569?text=Hello%20Sri%20Gowri%20Travels%2C%20I%20would%20like%20to%20enquire%20about%20a%20booking%20from%20Shivamogga."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="gold-gradient inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl text-brand-dark font-bold text-base shadow-lg hover:brightness-105 transition-all"
+              >
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Book via WhatsApp</span>
+              </a>
+
+              <a
+                href="#fleet"
+                class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl border-2 border-white/60 hover:border-white hover:bg-white/10 text-white font-semibold text-base transition-all"
+              >
+                <span>Explore Fleet</span>
+                <i class="fa-solid fa-arrow-down text-sm"></i>
+              </a>
+            </div>
+
+            <!-- Trust Stats -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg">
+              <div>
+                <p class="font-display font-extrabold text-2xl sm:text-3xl text-brand-gold">24/7</p>
+                <p class="text-xs sm:text-sm text-white/75 mt-0.5">Pickup &amp; Support</p>
+              </div>
+              <div>
+                <p class="font-display font-extrabold text-2xl sm:text-3xl text-brand-gold">100%</p>
+                <p class="text-xs sm:text-sm text-white/75 mt-0.5">Clean AC Vehicles</p>
+              </div>
+              <div>
+                <p class="font-display font-extrabold text-2xl sm:text-3xl text-brand-gold">10+</p>
+                <p class="text-xs sm:text-sm text-white/75 mt-0.5">Years Experience</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Highlights Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl">
+              <div class="flex items-center justify-between mb-6">
+                <h2 class="font-display font-bold text-xl text-white">Why Travel With Us?</h2>
+                <span class="px-3 py-1 rounded-full bg-brand-gold/20 text-brand-gold text-xs font-bold">Best Rates</span>
+              </div>
+
+              <ul class="space-y-4">
+                <li class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-brand-gold text-brand-dark flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-shield-halved"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-white">Safe &amp; Courteous Drivers</h3>
+                    <p class="text-sm text-white/75">Verified chauffeurs familiar with Ghat roads, highways, and temple routes.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-brand-gold text-brand-dark flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-receipt"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-white">Transparent Billing</h3>
+                    <p class="text-sm text-white/75">No hidden charges. Clear per-km and package tariffs confirmed before your trip.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-brand-gold text-brand-dark flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-clock"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-white">Always On Time</h3>
+                    <p class="text-sm text-white/75">Punctual pickups for Shivamogga Airport (RQY), railway station, and early-morning trips.</p>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="mt-6 pt-5 border-t border-white/15 flex items-center justify-between text-sm">
+                <span class="text-white/80">Need an urgent cab?</span>
+                <a href="#contact" class="font-bold text-brand-gold hover:underline inline-flex items-center gap-1.5">
+                  Instant Inquiry <i class="fa-solid fa-chevron-right text-xs"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vehicle banner supplied by Sri Gowri Travels -->
+    <section class="bg-brand-cream px-4 sm:px-6 lg:px-8 pt-8">
+      <div class="max-w-7xl mx-auto overflow-hidden rounded-2xl shadow-card border border-brand-border">
+        <img src="assets/CAR.webp" alt="Sri Gowri Travels fleet: Tempo Traveller, Innova and Etios" class="w-full h-auto block" />
+      </div>
+    </section>
+
+    <!-- 3. FLEET SECTION -->
+    <section id="fleet" class="py-16 sm:py-24 bg-brand-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brand-soft text-brand-green text-xs font-bold uppercase tracking-widest mb-3">
+            Our Fleet
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-dark tracking-tight">
+            Well-Maintained Vehicles for Every Journey
+          </h2>
+          <p class="text-brand-muted mt-3 text-base sm:text-lg">
+            From solo business trips to large family pilgrimages, choose the right vehicle with comfort and luggage space.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Fleet Card 1: Sedan -->
+          <article class="bg-white rounded-2xl border border-brand-border p-6 shadow-card hover:shadow-cardHover transition-all flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-brand-soft text-brand-green flex items-center justify-center text-xl">
+                <i class="fa-solid fa-car-side"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-brand-gold/20 text-brand-dark text-xs font-bold">
+                4 Seats
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-brand-dark">Etios</h3>
+            <p class="text-xs font-medium text-brand-muted mb-4">Toyota Etios</p>
+            <ul class="space-y-2.5 text-sm text-brand-ink mb-6 flex-1">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-green"></i> Ideal for couples &amp; small families</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-green"></i> Dual-mode AC &amp; spacious boot</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-green"></i> Best for airport &amp; city rides</li>
+            </ul>
+            <a
+              href="https://wa.me/919902206569?text=Hello%20Sri%20Gowri%20Travels%2C%20I%20would%20like%20to%20book%20an%20AC%20Sedan%20(4%20Seats)."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-green hover:bg-brand-dark text-white text-sm font-semibold transition-colors"
+            >
+              <i class="fa-brands fa-whatsapp text-brand-gold"></i>
+              <span>Book Sedan</span>
+            </a>
+          </article>
+
+          <!-- Fleet Card 2: Innova Crysta -->
+          <article class="bg-white rounded-2xl border-2 border-brand-green p-6 shadow-cardHover relative flex flex-col">
+            <span class="absolute -top-3 right-5 px-3 py-1 rounded-full bg-brand-gold text-brand-dark text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
+              Most Popular
+            </span>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center text-xl">
+                <i class="fa-solid fa-van-shuttle"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-brand-gold/20 text-brand-dark text-xs font-bold">
+                6–7 Seats
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-brand-dark">Innova Crysta</h3>
+            <p class="text-xs font-medium text-brand-muted mb-4">Toyota Innova Crysta</p>
+            <ul class="space-y-2.5 text-sm text-brand-ink mb-6 flex-1">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-green"></i> Plush seating for long highway runs</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-green"></i> Smooth suspension on Ghat roads</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-green"></i> Roof carrier available on request</li>
+            </ul>
+            <a
+              href="https://wa.me/919902206569?text=Hello%20Sri%20Gowri%20Travels%2C%20I%20would%20like%20to%20book%20an%20SUV%20%2F%20Innova%20(6-7%20Seats)."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl gold-gradient hover:brightness-105 text-brand-dark text-sm font-bold transition-all"
+            >
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>Book Innova Crysta</span>
+            </a>
+          </article>
+
+          <!-- Fleet Card 3: Tempo Traveller -->
+          <article class="bg-white rounded-2xl border border-brand-border p-6 shadow-card hover:shadow-cardHover transition-all flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-brand-soft text-brand-green flex items-center justify-center text-xl">
+                <i class="fa-solid fa-bus-simple"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-brand-gold/20 text-brand-dark text-xs font-bold">
+                12–17 Seats
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-brand-dark">Tempo Traveller</h3>
+            <p class="text-xs font-medium text-brand-muted mb-4">AC / Non-AC Pushback</p>
+            <ul class="space-y-2.5 text-sm text-brand-ink mb-6 flex-1">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-green"></i> Perfect for group &amp; temple tours</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-green"></i> Reclining pushback seats &amp; music</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-green"></i> Ample luggage space &amp; charging</li>
+            </ul>
+            <a
+              href="https://wa.me/919902206569?text=Hello%20Sri%20Gowri%20Travels%2C%20I%20would%20like%20to%20book%20a%20Tempo%20Traveller%20(12-17%20Seats)."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-green hover:bg-brand-dark text-white text-sm font-semibold transition-colors"
+            >
+              <i class="fa-brands fa-whatsapp text-brand-gold"></i>
+              <span>Book Traveller</span>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SERVICES SECTION -->
+    <section id="services" class="py-16 sm:py-24 bg-white border-y border-brand-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div class="max-w-xl">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-brand-soft text-brand-green text-xs font-bold uppercase tracking-widest mb-3">
+              Our Services
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-dark tracking-tight">
+              Tailored Travel Solutions
+            </h2>
+          </div>
+          <p class="text-brand-muted max-w-md">
+            Whether it is a quick city drop or a multi-day Karnataka tour, we deliver dependable service every mile.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="p-6 rounded-2xl bg-brand-cream border border-brand-border hover:border-brand-green/40 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-city"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-dark mb-2">Local Rentals</h3>
+            <p class="text-sm text-brand-muted leading-relaxed">
+              Flexible half-day and full-day packages within Shivamogga for shopping, business meetings, and family functions.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-brand-cream border border-brand-border hover:border-brand-green/40 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-route"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-dark mb-2">Outstation Trips</h3>
+            <p class="text-sm text-brand-muted leading-relaxed">
+              One-way drops and round-trip bookings across Karnataka, Goa, Kerala, and Tamil Nadu with transparent km rates.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-brand-cream border border-brand-border hover:border-brand-green/40 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-plane-departure"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-dark mb-2">Airport Transfers</h3>
+            <p class="text-sm text-brand-muted leading-relaxed">
+              On-time pickups and drops for Shivamogga Airport (RQY), Mangaluru International (IXE), and Bengaluru (BLR).
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-brand-cream border border-brand-border hover:border-brand-green/40 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-gopuram"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-dark mb-2">Group &amp; Pilgrimage Tours</h3>
+            <p class="text-sm text-brand-muted leading-relaxed">
+              Custom itineraries to Sigandur, Kollur, Sringeri, Dharmasthala, Udupi, Murdeshwar, and Tirupati.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. POPULAR ROUTES SECTION -->
+    <section id="routes" class="py-16 sm:py-24 bg-brand-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brand-soft text-brand-green text-xs font-bold uppercase tracking-widest mb-3">
+            Popular Routes
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-dark tracking-tight">
+            Top Destinations from Shivamogga
+          </h2>
+          <p class="text-brand-muted mt-3">
+            Tap any route below to instantly send a WhatsApp fare inquiry for your preferred date.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Route Item -->
+          <a
+            href="https://wa.me/919902206569?text=Hello%20Sri%20Gowri%20Travels%2C%20please%20share%20the%20fare%20for%20Shivamogga%20to%20Bengaluru."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group bg-white p-5 rounded-2xl border border-brand-border hover:border-brand-green shadow-card transition-all flex items-center justify-between"
+          >
+            <div>
+              <p class="font-display font-bold text-lg text-brand-dark group-hover:text-brand-green transition-colors">
+                Shivamogga <i class="fa-solid fa-arrow-right text-xs mx-1 text-brand-gold"></i> Bengaluru
+              </p>
+              <p class="text-sm text-brand-muted mt-1">~300 km &bull; One-way &amp; Round Trip</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-brand-soft text-brand-green group-hover:bg-brand-green group-hover:text-brand-gold flex items-center justify-center transition-colors shrink-0">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+          </a>
+
+          <a
+            href="https://wa.me/919902206569?text=Hello%20Sri%20Gowri%20Travels%2C%20please%20share%20the%20fare%20for%20Shivamogga%20to%20Mangaluru."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group bg-white p-5 rounded-2xl border border-brand-border hover:border-brand-green shadow-card transition-all flex items-center justify-between"
+          >
+            <div>
+              <p class="font-display font-bold text-lg text-brand-dark group-hover:text-brand-green transition-colors">
+                Shivamogga <i class="fa-solid fa-arrow-right text-xs mx-1 text-brand-gold"></i> Mangaluru
+              </p>
+              <p class="text-sm text-brand-muted mt-1">~195 km &bull; City &amp; Airport (IXE)</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-brand-soft text-brand-green group-hover:bg-brand-green group-hover:text-brand-gold flex items-center justify-center transition-colors shrink-0">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+          </a>
+
+          <a
+            href="https://wa.me/919902206569?text=Hello%20Sri%20Gowri%20Travels%2C%20please%20share%20the%20fare%20for%20Shivamogga%20to%20Jog%20Falls."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group bg-white p-5 rounded-2xl border border-brand-border hover:border-brand-green shadow-card transition-all flex items-center justify-between"
+          >
+            <div>
+              <p class="font-display font-bold text-lg text-brand-dark group-hover:text-brand-green transition-colors">
+                Shivamogga <i class="fa-solid fa-arrow-right text-xs mx-1 text-brand-gold"></i> Jog Falls
+              </p>
+              <p class="text-sm text-brand-muted mt-1">~105 km &bull; Full-Day Sightseeing</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-brand-soft text-brand-green group-hover:bg-brand-green group-hover:text-brand-gold flex items-center justify-center transition-colors shrink-0">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+          </a>
+
+          <a
+            href="https://wa.me/919902206569?text=Hello%20Sri%20Gowri%20Travels%2C%20please%20share%20the%20fare%20for%20Shivamogga%20to%20Udupi."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group bg-white p-5 rounded-2xl border border-brand-border hover:border-brand-green shadow-card transition-all flex items-center justify-between"
+          >
+            <div>
+              <p class="font-display font-bold text-lg text-brand-dark group-hover:text-brand-green transition-colors">
+                Shivamogga <i class="fa-solid fa-arrow-right text-xs mx-1 text-brand-gold"></i> Udupi
+              </p>
+              <p class="text-sm text-brand-muted mt-1">~150 km &bull; Temple &amp; Coastal Trip</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-brand-soft text-brand-green group-hover:bg-brand-green group-hover:text-brand-gold flex items-center justify-center transition-colors shrink-0">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+          </a>
+
+          <a
+            href="https://wa.me/919902206569?text=Hello%20Sri%20Gowri%20Travels%2C%20please%20share%20the%20fare%20for%20Shivamogga%20to%20Chikmagalur."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group bg-white p-5 rounded-2xl border border-brand-border hover:border-brand-green shadow-card transition-all flex items-center justify-between"
+          >
+            <div>
+              <p class="font-display font-bold text-lg text-brand-dark group-hover:text-brand-green transition-colors">
+                Shivamogga <i class="fa-solid fa-arrow-right text-xs mx-1 text-brand-gold"></i> Chikmagalur
+              </p>
+              <p class="text-sm text-brand-muted mt-1">~95 km &bull; Hill Station Package</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-brand-soft text-brand-green group-hover:bg-brand-green group-hover:text-brand-gold flex items-center justify-center transition-colors shrink-0">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+          </a>
+
+          <a
+            href="https://wa.me/919902206569?text=Hello%20Sri%20Gowri%20Travels%2C%20please%20share%20the%20fare%20for%20Shivamogga%20to%20Mysuru."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group bg-white p-5 rounded-2xl border border-brand-border hover:border-brand-green shadow-card transition-all flex items-center justify-between"
+          >
+            <div>
+              <p class="font-display font-bold text-lg text-brand-dark group-hover:text-brand-green transition-colors">
+                Shivamogga <i class="fa-solid fa-arrow-right text-xs mx-1 text-brand-gold"></i> Mysuru
+              </p>
+              <p class="text-sm text-brand-muted mt-1">~250 km &bull; Family &amp; Heritage Tour</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-brand-soft text-brand-green group-hover:bg-brand-green group-hover:text-brand-gold flex items-center justify-center transition-colors shrink-0">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHATSAPP BOOKING INQUIRY FORM -->
+    <section id="contact" class="py-16 sm:py-24 bg-white border-t border-brand-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-brand-dark rounded-3xl overflow-hidden shadow-2xl grid lg:grid-cols-12">
+          <!-- Left Info Column -->
+          <div class="lg:col-span-5 p-8 sm:p-12 text-white flex flex-col justify-between bg-gradient-to-br from-brand-green to-brand-dark">
+            <div>
+              <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-brand-gold text-xs font-bold uppercase tracking-widest mb-4">
+                Quick Booking
+              </span>
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight mb-4">
+                Get an Instant Quote on WhatsApp
+              </h2>
+              <p class="text-white/80 leading-relaxed mb-8">
+                Fill in your trip details and click the button below. It opens WhatsApp with a pre-filled booking message so we can confirm availability and fare immediately.
+              </p>
+
+              <div class="space-y-4 text-sm">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-white/10 text-brand-gold flex items-center justify-center">
+                    <i class="fa-solid fa-phone"></i>
+                  </div>
+                  <div>
+                    <p class="text-white/60 text-xs">Call / WhatsApp</p>
+                    <p class="font-semibold text-base">Prashanth: +91 96110 16580</p>
+                    <p class="font-semibold text-base">Pradeep: +91 99022 06569</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-white/10 text-brand-gold flex items-center justify-center">
+                    <i class="fa-solid fa-location-dot"></i>
+                  </div>
+                  <div>
+                    <p class="text-white/60 text-xs">Office Location</p>
+                    <p class="font-semibold text-base">Shivamogga, Karnataka 577201</p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <a href="https://wa.me/919611016580" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2.5 font-semibold hover:bg-white/20 transition-colors"><i class="fa-brands fa-whatsapp text-brand-gold"></i> WhatsApp Prashanth</a>
+                  <a href="https://wa.me/919902206569" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2.5 font-semibold hover:bg-white/20 transition-colors"><i class="fa-brands fa-whatsapp text-brand-gold"></i> WhatsApp Pradeep</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/15 text-xs text-white/65">
+              Fast response time &bull; Available 7 days a week
+            </div>
+          </div>
+
+          <!-- Right Form Column -->
+          <div class="lg:col-span-7 bg-brand-cream p-8 sm:p-12">
+            <form id="bookingForm" class="space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="pickup" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-2">
+                    Pickup Location
+                  </label>
+                  <input
+                    type="text"
+                    id="pickup"
+                    name="pickup"
+                    required
+                    placeholder="e.g., Shivamogga Bus Stand / Home"
+                    class="w-full px-4 py-3.5 rounded-xl bg-white border border-brand-border text-brand-ink placeholder:text-brand-muted/70 focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-brand-green transition-all"
+                  />
+                </div>
+                <div>
+                  <label for="drop" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-2">
+                    Drop / Destination
+                  </label>
+                  <input
+                    type="text"
+                    id="drop"
+                    name="drop"
+                    required
+                    placeholder="e.g., Bengaluru / Jog Falls / Udupi"
+                    class="w-full px-4 py-3.5 rounded-xl bg-white border border-brand-border text-brand-ink placeholder:text-brand-muted/70 focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-brand-green transition-all"
+                  />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-3 gap-5">
+                <div>
+                  <label for="date" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-2">
+                    Travel Date
+                  </label>
+                  <input
+                    type="date"
+                    id="date"
+                    name="date"
+                    required
+                    class="w-full px-4 py-3.5 rounded-xl bg-white border border-brand-border text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-brand-green transition-all"
+                  />
+                </div>
+
+                <div>
+                  <label for="vehicle" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-2">
+                    Vehicle Choice
+                  </label>
+                  <select
+                    id="vehicle"
+                    name="vehicle"
+                    class="w-full px-4 py-3.5 rounded-xl bg-white border border-brand-border text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-brand-green transition-all"
+                  >
+                    <option value="Etios (4 Seats)">Etios (4 Seats)</option>
+                    <option value="Innova Crysta (6-7 Seats)" selected>Innova Crysta (6–7 Seats)</option>
+                    <option value="Tempo Traveller (12–17 Seats)">Tempo Traveller (12–17 Seats)</option>
+               
+                  </select>
+                </div>
+
+                <div>
+                  <label for="passengers" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-2">
+                    Passengers
+                  </label>
+                  <input
+                    type="number"
+                    id="passengers"
+                    name="passengers"
+                    min="1"
+                    max="40"
+                    value="4"
+                    required
+                    class="w-full px-4 py-3.5 rounded-xl bg-white border border-brand-border text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-brand-green transition-all"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="contactPerson" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-2">Send inquiry to</label>
+                <select id="contactPerson" name="contactPerson" class="w-full px-4 py-3.5 rounded-xl bg-white border border-brand-border text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-brand-green transition-all">
+                  <option value="919902206569" selected>Pradeep – 9902206569</option>
+                  <option value="919611016580">Prashanth – 9611016580</option>
+                </select>
+              </div>
+              <button
+                type="submit"
+                class="w-full gold-gradient hover:brightness-105 text-brand-dark font-extrabold text-base py-4 px-6 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5"
+              >
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Send Booking Inquiry on WhatsApp</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="bg-brand-dark text-white pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand Info -->
+        <div class="sm:col-span-2 lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center font-display font-extrabold text-base">
+              SG
+            </div>
+            <div>
+              <span class="block font-display font-extrabold text-lg text-white">Sri Gowri Travels</span>
+              <span class="block text-[10px] font-bold tracking-[0.22em] text-brand-gold uppercase">Shivamogga</span>
+            </div>
+          </div>
+          <p class="text-sm text-white/75 max-w-md leading-relaxed">
+            Your trusted local travel partner in Shivamogga for Etios, Innova Crysta, Tempo Traveller, outstation journeys, airport transfers, and group tours across South India.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-brand-gold mb-4">Quick Links</h3>
+          <ul class="space-y-2.5 text-sm text-white/80">
+            <li><a href="#fleet" class="hover:text-brand-gold transition-colors">Our Fleet</a></li>
+            <li><a href="#services" class="hover:text-brand-gold transition-colors">Services</a></li>
+            <li><a href="#routes" class="hover:text-brand-gold transition-colors">Popular Routes</a></li>
+            <li><a href="#contact" class="hover:text-brand-gold transition-colors">Book Now</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Details -->
+        <div>
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-brand-gold mb-4">Contact</h3>
+          <ul class="space-y-3 text-sm text-white/80">
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-location-dot text-brand-gold mt-1"></i>
+              <span>Shivamogga, Karnataka, India</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-phone text-brand-gold"></i>
+              <span>Prashanth: <a href="tel:+919611016580" class="hover:text-brand-gold transition-colors">+91 9611016580</a></span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-phone text-brand-gold"></i>
+              <span>Pradeep: <a href="tel:+919902206569" class="hover:text-brand-gold transition-colors">+91 9902206569</a></span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-brands fa-whatsapp text-brand-gold"></i>
+              <a
+                href="https://wa.me/919902206569"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-brand-gold transition-colors"
+              >
+                Chat on WhatsApp
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+        <p>&copy; <span id="year"></span> Sri Gowri Travels, Shivamogga. All rights reserved.</p>
+        <p>Safe &bull; Reliable &bull; Comfortable</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Default date picker to today
+    const dateInput = document.getElementById('date');
+    if (dateInput) {
+      const now = new Date(); const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+      dateInput.value = today;
+      dateInput.min = today;
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIcon.className = isHidden ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+    });
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIcon.className = 'fa-solid fa-bars text-lg';
+      });
+    });
+
+    // WhatsApp Booking Inquiry Form Handler
+    const bookingForm = document.getElementById('bookingForm');
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const pickup = document.getElementById('pickup').value.trim();
+      const drop = document.getElementById('drop').value.trim();
+      const date = document.getElementById('date').value;
+      const vehicle = document.getElementById('vehicle').value;
+      const passengers = document.getElementById('passengers').value;
+
+      // Replace with Sri Gowri Travels' actual WhatsApp number (with country code, no +)
+      const whatsappNumber = document.getElementById('contactPerson')?.value || '919902206569';
+
+      const message =
+        `Hello Sri Gowri Travels, Shivamogga!\n` +
+        `I would like to inquire about a booking:\n\n` +
+        `• Pickup: ${pickup}\n` +
+        `• Drop: ${drop}\n` +
+        `• Date: ${date}\n` +
+        `• Vehicle: ${vehicle}\n` +
+        `• Passengers: ${passengers}\n\n` +
+        `Please share availability and fare details.`;
+
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
